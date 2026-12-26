@@ -1,49 +1,81 @@
 import { useState } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
-function Insert(){
+function Insert() {
 
-let[frmdata,setdata] = useState({})
+    let [frmdata, setfrmdata] = useState({});
 
-function hinput(roy){
-    const{name,value} = roy.target
-    setdata({...frmdata,[name]:value})
-}
- function submit(boy){
-    boy.preventDefault()
-    console.log(frmdata)
-   axios.post('http://localhost:3000/userinfo', setdata)
-   .then(()=>alert("inserted success...."))
-   .catch((err)=>console.log("not inserted",err))
- }
+    let shyam = useNavigate();
 
+    function hinput(e) {
+        const { name, value } = e.target
 
+        setfrmdata({
+            ...frmdata,
+            [name]: value
+        });
+    }
 
-    return(
+    function submit(e) {
+        e.preventDefault()
+
+        console.log(frmdata)
+
+        axios.post("http://localhost:3000/userinfo", frmdata)
+            .then((e) => {
+                toast.success("Inserted successfully....")
+            shyam("/show")
+            })
+            .catch((er) => {
+                console.log("Not inserted", er);
+            })
+    }
+
+    return (
         <>
-        <h1>this is insert page</h1>
+            <h1>This is insert page</h1>
 
- <form  onSubmit={submit}>
+            <form onSubmit={submit}>
 
-<label htmlFor="">name </label>
-<input type="text" name="username"  onChange={hinput}/>  <br /> <br />
-<label htmlFor="">age </label> 
-<input type="text" name="age"  onChange={hinput}/> <br /> <br />
-<label htmlFor="">contact </label> 
-<input type="text" name="contact"  onChange={hinput}/> <br /> <br />
-<label htmlFor=""> city </label> 
-<input type="text" name="city"  onChange={hinput}/> <br /> <br />
-<input type="submit" /> 
+                <label>Name </label>
+                <input
+                    type="text"
+                    name="username"
+                    onChange={hinput}
+                />
+                <br /><br />
 
+                <label>Age </label>
+                <input
+                    type="text"
+                    name="age"
+                    onChange={hinput}
+                />
+                <br /><br />
 
+                <label>Contact </label>
+                <input
+                    type="text"
+                    name="contact"
+                    onChange={hinput}
+                />
+                <br /><br />
 
+                <label>City </label>
+                <input
+                    type="text"
+                    name="city"
+                    onChange={hinput}
+                />
+                <br /><br />
 
-  </form>
+                <input type="submit" />
 
-
-
-
-
+            </form>
         </>
-    )
+    );
 }
+
 export default Insert;

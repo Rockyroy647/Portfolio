@@ -1,39 +1,52 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 function Home(){
+let [shiv,setshiv] = useState([])
 
-let[data,setdata]= useState([])
-
+function mycall(id){
+    axios.delete(`http://localhost:4000/userinfo/${id}`)
+    .then(()=>toast.success("hello  default data"))
+    .catch((err)=>toast.error("this not  deffault...",err))
+}
 useEffect(()=>{
-    axios.get("https://jsonplaceholder.typicode.com/todos")
-    .then((shyam)=>setdata(shyam.data))
-    .catch((err) => console.log("this is error"))
+    axios.get("http://localhost:4000/userinfo")
+    .then((bhai)=>{console.log(bhai.data)
+        setshiv(bhai.data)
+    })
+    .catch((err)=>{console.log(err)})
 },[])
+
 
     return(
         <>
-        <h1>hello baby home page</h1>
-       <table border="cd">
-        
+        <h1>this is home page data dikhna hai </h1>
+        <table>
             <tr>
-                <th>id</th>
-                <th>title</th>
-                <th>completed</th>
+            <th>name</th>
+            <th>id</th>
+            <th>city</th>
+            <th>age</th>
+            <button>delete</button>
             </tr>
-       
-        {
-            data.map((itam)=>(
-                <tr>
-                    <td>{itam.id}</td>
-                    <td>{itam.title}</td>
-                    <td>{itam.completed}</td>
-                </tr>
-            ))
-        }
-       </table>
 
 
+            {
+                shiv.map((bio)=>{
+                    return(
+                        <tr key={bio.id}>
+                                    <td>{bio.id}</td>
+                                    <td>{bio.username}</td>
+                                    <td>{bio.age}</td>
+                                    <td>{bio.contact}</td>
+                                    <td>{bio.city}</td>
+                                    <td><button onClick={()=>mycall(bio.id)}>delete</button></td>
+                                </tr>
+                    )
+                })
+            }
+        </table>
         </>
     )
 }

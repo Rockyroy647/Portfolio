@@ -1,0 +1,137 @@
+
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #a4a9c3;
+
+}
+
+
+.slide-left {
+  animation: slideLeft 1s ease forwards;
+}
+
+.slide-right {
+  animation: slideRight 1s ease forwards;
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.profile-glow {
+  animation: glow 3s infinite alternate;
+  box-shadow: 0 0 30px #ef4444;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 15px #ef4444;
+  }
+  to {
+    box-shadow: 0 0 45px #ef4444, 0 0 70px #7c3aed;
+  }
+}
+
+
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.section-title span {
+  color: #ef4444;
+}
+
+
+.skill-card {
+  background: #101a3f;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #303951;
+  border-radius: 15px;
+  font-weight: bold;
+  transition: 0.4s;
+  animation: fadeUp 0.8s ease both;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* Project cards */
+.project-card {
+  background: #0f193a;
+  padding: 30px;
+  border: 1px solid #303951;
+  border-radius: 18px;
+  transition: 0.4s;
+}
+
+.project-card:hover {
+  transform: translateY(-12px);
+  border-color: #ef4444;
+  box-shadow: 0 10px 30px #ef444433;
+}
+
+
+.contact-input {
+  width: 100%;
+  background: #0e1731;
+  padding: 16px;
+  border: 1px solid #303951;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+.contact-input:focus {
+  border-color: #ef4444;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

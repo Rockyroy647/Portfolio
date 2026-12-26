@@ -1,0 +1,35 @@
+{
+  "userinfo": [
+    {
+      "id": "1",
+      "username": "avdhesh",
+      "age": "67",
+      "contact": "040-104-12344",
+      "city": "mokma"
+    },
+    {
+      "id": "2",
+      "username": "rocky roy",
+      "age": "23",
+      "contact": "891375923",
+      "city": "bhopal"
+    },
+    {
+      "id": "3",
+      "username": "shyam",
+      "age": "2",
+      "contact": "24235436",
+      "city": "anuranga bad"
+    },
+    {
+      "id": "4",
+      "username": "baba ",
+      "age": "93",
+      "contact": "93057240",
+      "city": "awabadpuri"
+    }
+    
+    
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
